@@ -86,7 +86,7 @@ Every edge flow splits uniquely into:
 
 The three subspaces are mutually L²-orthogonal. The dimension of the harmonic subspace equals `β_1`, the first Betti number — the number of independent 1-cycles not filled in by triangles.
 
-**Key subtlety** (called out by the audit for the OMEGA use-case): on a **connected graph**, the kernel of L0 is **only the constant vector** (β_0 = 1). So the "harmonic component of a vertex signal" is trivially the signal's mean. The interesting content of vertex-signal smoothing is the **low-eigenvalue projection** onto L0 — `low_freq_projection(signal, L0, k)` returns exactly this. The genuine 3-way `gradient + curl + harmonic` split only appears on **edge signals** (1-forms); hence `hodge_decompose_edge`.
+**Key subtlety**: on a **connected graph**, the kernel of L0 is **only the constant vector** (β_0 = 1). So the "harmonic component of a vertex signal" is trivially the signal's mean. The interesting content of vertex-signal smoothing is the **low-eigenvalue projection** onto L0 — `low_freq_projection(signal, L0, k)` returns exactly this. The genuine 3-way `gradient + curl + harmonic` split only appears on **edge signals** (1-forms); hence `hodge_decompose_edge`.
 
 ## Correctness
 
@@ -121,7 +121,7 @@ Run with `pytest`.
 
 ## Who's using it
 
-Built for [OMEGA Swarm](https://github.com/darw007d/hedge-fund-mcp) Phase 7 (Topological Signal Intelligence) — agent-signal denoising via L0 spectral filtering on a PMFG correlation backbone. Sister library to [phawkes](https://pypi.org/project/phawkes/) (Hawkes processes), [fisherrao](https://pypi.org/project/fisherrao/) (information geometry), [tailcor](https://pypi.org/project/tailcor/) (tail-contagion decomposition), [diebold-yilmaz](https://pypi.org/project/diebold-yilmaz/) (spillover index). Same "small, tested, publishable" ethos.
+Built for a signal-denoising application (L0 spectral filtering on a correlation-network backbone). Sister library to [phawkes](https://pypi.org/project/phawkes/) (Hawkes processes), [fisherrao](https://pypi.org/project/fisherrao/) (information geometry), [tailcor](https://pypi.org/project/tailcor/) (tail-contagion decomposition), [diebold-yilmaz](https://pypi.org/project/diebold-yilmaz/) (spillover index). Same "small, tested, publishable" ethos.
 
 ## Authors
 
